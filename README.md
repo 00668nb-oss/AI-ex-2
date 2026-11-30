@@ -15,7 +15,7 @@ START → classify ──(ביטחון ≥ 0.8)───────────
 |---|---|
 | langgraph | [graph.py](graph.py), `StateGraph` |
 | ענף מותנה ולולאה | `route_after_classify`: חוזר ל-`classify` (עד `MAX_ATTEMPTS = 2`), או עובר ל-`handle` או ל-`human_review` |
-| interrupt + human-in-the-loop | `human_review` משתמש ב-`interrupt()`. ההרצה ממשיכה עם `Command(resume=...)` ([run_demo.py](run_demo.py)) |
+| interrupt + human-in-the-loop | `human_review` משתמש ב-`interrupt()`. ההרצה ממשיכה עם `Command(resume=...)`: בטרמינל ([run_demo.py](run_demo.py)) או דרך מייל מדומה לנציגה ([email_flow.py](email_flow.py)) |
 | דאטהסט והערכה ב-LangSmith | [dataset.py](dataset.py), [upload_dataset.py](upload_dataset.py), [evaluate_experiments.py](evaluate_experiments.py) (61 פניות: ברורות, עמומות, בעברית, וכאלה עם כמה נושאים) |
 
 ## הרצה
@@ -24,6 +24,33 @@ START → classify ──(ביטחון ≥ 0.8)───────────
 2. `python upload_dataset.py` מעלה את הדאטהסט.
 3. `python evaluate_experiments.py` מריץ את שני הניסויים.
 4. `python run_demo.py` הרצה אינטראקטיבית עם אדם בלולאה.
+5. `python email_flow.py ...` הרצה עם מייל מדומה (הסעיף הבא). דורש `pip install langgraph-checkpoint-sqlite`.
+
+## Human-in-the-loop דרך מייל מדומה
+
+במערכת אמיתית הנציגה שמכריעה לא יושבת מול הטרמינל. לכן [email_flow.py](email_flow.py) מדמה זרימה במייל: "שליחת" מייל היא כתיבת קובץ JSON, ותיבות הדואר הן תיקיות ב-`mailbox/`.
+
+```
+mailbox/incoming/  →  check-inbox  →  ביטחון גבוה: מייל לצוות המתאים (billing@, shipping@ ...)
+  (מיילי לקוחות)                    →  ביטחון נמוך: interrupt + מייל בקשת הכרעה ל-support-lead@
+                                                     │
+                     נציגה משיבה (reply)  →  mailbox/replies/
+                                                     │
+                     check-replies  →  Command(resume=קטגוריה)  →  מייל לצוות המתאים
+```
+
+- כל מייל של לקוח רץ בגרף עם `thread_id` = מזהה המייל, וכך תשובת הנציגה מחוברת לפנייה הנכונה.
+- מצב הגרף נשמר ב-`SqliteSaver` (`mailbox/checkpoints.sqlite`) ולא ב-`MemorySaver`. כך הגרף יכול לחכות לתשובה גם אחרי שהתוכנית נסגרה, ולהמשיך בהרצה אחרת.
+- תשובה לא ברורה (למשל "maybe billing or shipping") לא ממשיכה את הגרף. הנציגה מקבלת מייל "לא הבנתי את התשובה" והפנייה ממשיכה לחכות.
+
+```
+python email_flow.py check-inbox            # קריאת מיילים חדשים ומיון
+python email_flow.py reply mail-002 other   # מדמה תשובת נציגה
+python email_flow.py check-replies          # המשך הגרפים שקיבלו תשובה
+python email_flow.py reset                  # איפוס (מיילי הלקוחות נשארים)
+```
+
+המיילים ש"נשלחו" נמצאים ב-`mailbox/outbox/`.
 
 ## הניסוי: לפני ואחרי
 

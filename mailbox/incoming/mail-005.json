@@ -1,0 +1,7 @@
+{
+  "id": "mail-005",
+  "from": "noa@example.com",
+  "to": "support@store.example",
+  "subject": "חבילה",
+  "body": "החבילה שלי לא הגיעה כבר שבועיים, איפה היא?"
+}

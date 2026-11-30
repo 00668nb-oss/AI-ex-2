@@ -1,0 +1,7 @@
+{
+  "id": "mail-001",
+  "from": "dana@example.com",
+  "to": "support@store.example",
+  "subject": "Double charge",
+  "body": "Hi, I was charged twice for my order #4821. Please refund one of the charges."
+}

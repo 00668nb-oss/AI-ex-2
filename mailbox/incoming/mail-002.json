@@ -1,0 +1,7 @@
+{
+  "id": "mail-002",
+  "from": "yossi@example.com",
+  "to": "support@store.example",
+  "subject": "Order problem",
+  "body": "Something is wrong with my order"
+}

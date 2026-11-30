@@ -1,0 +1,7 @@
+{
+  "id": "mail-003",
+  "from": "michal@example.com",
+  "to": "support@store.example",
+  "subject": "Can't log in",
+  "body": "I can't log in to my account, the password reset email never arrives."
+}
