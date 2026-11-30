@@ -5,7 +5,7 @@ import uuid
 from langsmith import evaluate
 from langgraph.types import Command
 
-from graph import app, classifier, MIN_PROMPT   # שני את "graph" לשם הקובץ שלך
+from graph import app, classifier, MIN_PROMPT
 from dataset import DATASET_V3
 
 DATASET_NAME = "ticket-triage-v3"

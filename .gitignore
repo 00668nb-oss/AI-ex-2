@@ -1,6 +1,7 @@
 .env
 .venv/
-__pycache__/CLAUDE.md
+__pycache__/
+CLAUDE.md
 mailbox/outbox/
 mailbox/replies/
 mailbox/archive/

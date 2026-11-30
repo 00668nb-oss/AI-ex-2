@@ -20,11 +20,11 @@ START → classify ──(ביטחון ≥ 0.8)───────────
 
 ## הרצה
 
-1. יוצרים קובץ `.env` עם `OPENAI_API_KEY`, `LANGSMITH_API_KEY`, `LANGSMITH_TRACING=true` ו-`LANGSMITH_PROJECT`.
+1. `pip install -r requirements.txt`, ואז יוצרים קובץ `.env` עם `OPENAI_API_KEY`, `LANGSMITH_API_KEY`, `LANGSMITH_TRACING=true` ו-`LANGSMITH_PROJECT`.
 2. `python upload_dataset.py` מעלה את הדאטהסט.
 3. `python evaluate_experiments.py` מריץ את שני הניסויים.
 4. `python run_demo.py` הרצה אינטראקטיבית עם אדם בלולאה.
-5. `python email_flow.py ...` הרצה עם מייל מדומה (הסעיף הבא). דורש `pip install langgraph-checkpoint-sqlite`.
+5. `python email_flow.py ...` הרצה עם מייל מדומה (הסעיף הבא).
 
 ## Human-in-the-loop דרך מייל מדומה
 
